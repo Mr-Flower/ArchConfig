@@ -34,12 +34,12 @@ cd ~/git/ArchConfig
 
 | Passo | Cosa fa |
 |---|---|
-| `packages` | reinstalla i pacchetti repo (`packages/pacman.txt`) e AUR (`packages/aur.txt`) |
-| `flatpak`  | aggiunge Flathub e installa le app Flatpak (`packages/flatpak.txt`: Bambu Studio, Gear Lever, calibre, RustDesk, ecc.) |
+| `packages` | reinstalla i pacchetti repo (`packages/pacman.txt`) e AUR (`packages/aur.txt`), togliendo `power-profiles-daemon` che va in conflitto con `tlp-pd` |
+| `flatpak`  | aggiunge Flathub e installa le app Flatpak (`packages/flatpak.txt`: Bambu Studio, Gear Lever, emulatori, ecc.) |
 | `system`   | ripristina `/etc/plasmalogin.conf`, `check_lid.sh`, `tlp.d/10-flower.conf` (`/etc/tlp.conf` resta quello del pacchetto) |
 | `pam`      | aggiunge fingerprint+coperchio a `/etc/pam.d/system-auth` e `sudo` (patch idempotente, con backup; i file PAM non sono versionati) |
 | `theming`  | ripristina look KDE/GTK/Kvantum + schema colori `MateriaDarkFlower`, **layout del pannello e applet**, **icona custom del launcher**, cursore WhiteSur, profilo Konsole, widget Fokus, profili energetici KDE |
-| `services` | abilita `tlp`, `bluetooth`, `tailscaled` |
+| `services` | abilita `tlp`, `tlp-pd`, `bluetooth`, `tailscaled` |
 
 Puoi anche eseguire singoli passi:
 

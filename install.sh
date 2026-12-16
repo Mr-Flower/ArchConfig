@@ -20,6 +20,11 @@ source "$(dirname "${BASH_SOURCE[0]}")/scripts/lib.sh"
 # ---------------------------------------------------------------------------
 step_packages() {
     info "Installazione pacchetti dai repository ufficiali"
+    # tlp-pd è in conflitto con power-profiles-daemon (spesso preinstallato): con
+    # --noconfirm pacman non rimuove i conflitti e TLP non verrebbe installato.
+    if pacman -Qq power-profiles-daemon >/dev/null 2>&1; then
+        sudo pacman -Rdd --noconfirm power-profiles-daemon && ok "rimosso power-profiles-daemon (lo sostituisce tlp-pd)"
+    fi
     install_pkglist "pacchetti repo" "$REPO/packages/pacman.txt" \
         sudo pacman -S --needed --noconfirm
 
