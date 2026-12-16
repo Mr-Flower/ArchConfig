@@ -57,7 +57,7 @@ else
     err "aggiornamento aur.txt fallito (lista precedente preservata)"
 fi
 if command -v flatpak >/dev/null; then
-    if write_atomic "$REPO/packages/flatpak.txt" flatpak list --app --columns=application; then
+    if write_atomic "$REPO/packages/flatpak.txt" pkgs_kept flatpak list --app --columns=application; then
         ok "packages/flatpak.txt ($(wc -l < "$REPO/packages/flatpak.txt"))"
     else
         err "aggiornamento flatpak.txt fallito (lista precedente preservata)"

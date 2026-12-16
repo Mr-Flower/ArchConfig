@@ -1,5 +1,4 @@
 com.bambulab.BambuStudio
-com.rustdesk.RustDesk
 com.steamgriddb.SGDBoop
 io.github.TeamWheelWizard.WheelWizard
 it.mijorus.gearlever

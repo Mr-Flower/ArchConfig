@@ -1,5 +1,5 @@
 # Pacchetti installati sul PC ma da NON reinstallare dopo una formattazione.
-# backup.sh li toglie da pacman.txt / aur.txt. Un nome per riga.
+# backup.sh li toglie da pacman.txt / aur.txt / flatpak.txt. Un nome (o ID flatpak) per riga.
 # giochini da terminale
 cmatrix
 sl
@@ -16,7 +16,6 @@ android-apktool-bin
 google-chrome
 zapzap
 portproton
-anydesk-bin
 # font MS per lingue asiatiche e altre (basta ttf-ms-win11-auto)
 ttf-ms-win11-auto-japanese
 ttf-ms-win11-auto-korean
@@ -25,3 +24,4 @@ ttf-ms-win11-auto-sea
 ttf-ms-win11-auto-thai
 ttf-ms-win11-auto-zh_cn
 ttf-ms-win11-auto-zh_tw
+com.rustdesk.RustDesk

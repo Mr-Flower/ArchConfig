@@ -1,3 +1,4 @@
+anydesk-bin
 epson-inkjet-printer-escpr2
 et8500-linux-driver
 inputactions-kwin
