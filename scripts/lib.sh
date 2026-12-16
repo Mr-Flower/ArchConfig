@@ -41,7 +41,13 @@ backup_existing() {
     $pfx test -e "$dst" || return 0
     $pfx diff -rq "$src" "$dst" >/dev/null 2>&1 && return 0   # identico (file o cartella): nessun backup
     local bak
-    bak="$dst.archconfig.bak.$(date +%F-%H%M%S)"
+    if [[ -n "$pfx" ]]; then
+        bak="$dst.archconfig.bak.$(date +%F-%H%M%S)"
+    else
+        # Home: fuori dalle cartelle che KDE legge (cursori, widget doppi).
+        bak="$HOME/.cache/archconfig-bak/$(date +%F-%H%M%S)/${dst#"$HOME"/}"
+        mkdir -p "$(dirname "$bak")"
+    fi
     $pfx cp -a "$dst" "$bak" && warn "backup creato: $bak"
 }
 

@@ -22,26 +22,19 @@ step_packages() {
     info "Installazione pacchetti dai repository ufficiali"
     # tlp-pd è in conflitto con power-profiles-daemon (spesso preinstallato): con
     # --noconfirm pacman non rimuove i conflitti e TLP non verrebbe installato.
-    if pacman -Qq power-profiles-daemon >/dev/null 2>&1; then
+    # -Qq risponde "tlp-pd" se c'è già tlp-pd (lo "fornisce"): conta solo il nome esatto.
+    if [[ $(pacman -Qq power-profiles-daemon 2>/dev/null) == power-profiles-daemon ]]; then
         sudo pacman -Rdd --noconfirm power-profiles-daemon && ok "rimosso power-profiles-daemon (lo sostituisce tlp-pd)"
     fi
+    # Database e sistema aggiornati: i mirror tengono solo l'ultima versione.
+    sudo pacman -Syu --noconfirm || warn "aggiornamento sistema fallito, proseguo"
     install_pkglist "pacchetti repo" "$REPO/packages/pacman.txt" \
         sudo pacman -S --needed --noconfirm
 
     info "Installazione pacchetti AUR"
     local helper=""
     for h in paru yay; do command -v "$h" >/dev/null 2>&1 && { helper="$h"; break; }; done
-    if [[ -z "$helper" ]]; then
-        warn "Nessun helper AUR (paru/yay) trovato."
-        if confirm "Installo 'yay' da AUR adesso?"; then
-            sudo pacman -S --needed --noconfirm base-devel git
-            local tmp; tmp="$(mktemp -d)"
-            git clone https://aur.archlinux.org/yay.git "$tmp/yay"
-            ( cd "$tmp/yay" && makepkg -si --noconfirm )
-            rm -rf "$tmp"
-            helper="yay"
-        fi
-    fi
+    [[ -z "$helper" ]] && warn "Nessun helper AUR (paru/yay): sono in pacman.txt, controlla il passo sopra."
     if [[ -n "$helper" ]]; then
         install_pkglist "pacchetti AUR" "$REPO/packages/aur.txt" \
             "$helper" -S --needed --noconfirm
@@ -87,37 +80,29 @@ step_system() {
         [[ -e "$src" ]] || { skip "non nel repo: $rel"; continue; }
         sudo mkdir -p "$(dirname "$dst")"
         backup_existing "$dst" "$src" sudo
-        sudo install -m "${SYSTEM_MODES[$rel]:-644}" -o root -g root "$src" "$dst"
+        sudo install -m "${SYSTEM_MODES[$rel]:-644}" -o root -g root "$src" "$dst" \
+            || { err "copia fallita: $dst"; return 1; }
         ok "$dst"
     done
 }
 
 # ---------------------------------------------------------------------------
-# PASSO: PAM fingerprint (patch IDEMPOTENTE, non sovrascrive il file)
+# PASSO: PAM fingerprint (impronta solo per sudo e finestre admin, mai a coperchio chiuso)
 # ---------------------------------------------------------------------------
-# Inserisce in modo IDEMPOTENTE il blocco impronta (check_lid + fprintd) prima
-# della prima riga che corrisponde all'àncora data. Fa un backup timestampato e
-# un sanity check minimo prima di sostituire il file.
-#   pam_patch_fprint <file> <regex_àncora>
-pam_patch_fprint() {
-    local target="$1" anchor="$2"
-    if [[ ! -e "$target" ]]; then
-        warn "PAM: $target assente, salto."
-        return 0
-    fi
-    if sudo grep -q "check_lid.sh" "$target"; then
-        ok "PAM già configurato: $target (niente da fare)."
-        return 0
-    fi
-
-    sudo cp -a "$target" "$target.archconfig.bak.$(date +%F-%H%M%S)"
-    ok "backup creato: $target.archconfig.bak.*"
+# Riscrive <file> togliendo OGNI riga impronta/coperchio già presente (nostre,
+# di chwd "# chwd-fprintd", o messe a mano) e, se c'è un'àncora, inserisce il
+# blocco una volta sola prima della prima riga che la soddisfa. Idempotente:
+# se il risultato è identico non tocca nulla. Backup e sanity check prima di sostituire.
+#   pam_fprint <file> [regex_àncora]
+pam_fprint() {
+    local target="$1" anchor="${2:-}"
+    sudo test -e "$target" || { warn "PAM: $target assente, salto."; return 0; }
 
     sudo awk -v anchor="$anchor" '
-        BEGIN { done=0 }
-        $0 ~ anchor && !done {
-            print "# --- INIZIO LOGICA IMPRONTA (ArchConfig) ---"
-            print "# Se check_lid.sh fallisce (coperchio chiuso) salta la riga impronta (default=1)"
+        /check_lid[.]sh|pam_fprintd[.]so/ { next }
+        /^#.*(IMPRONTA|ArchConfig|lid è chiuso|coperchio chiuso)/ { next }
+        anchor != "" && $0 ~ anchor && !done {
+            print "# --- INIZIO LOGICA IMPRONTA (ArchConfig): coperchio chiuso -> salta impronta ---"
             print "auth       [success=ignore default=1]  pam_exec.so quiet /usr/local/bin/check_lid.sh"
             print "auth       sufficient                  pam_fprintd.so"
             print "# --- FINE LOGICA IMPRONTA (ArchConfig) ---"
@@ -126,47 +111,45 @@ pam_patch_fprint() {
         { print }
     ' "$target" | sudo tee "$target.new" >/dev/null
 
-    # Sanity check: il blocco impronta dev'essere presente e l'àncora preservata.
-    if sudo grep -q "pam_fprintd.so" "$target.new" && sudo grep -qE "$anchor" "$target.new"; then
-        sudo mv "$target.new" "$target"
-        ok "PAM aggiornato: $target"
-    else
-        sudo rm -f "$target.new"
-        err "Sanity check fallito su $target: file INVARIATO."
-        return 1
+    if sudo cmp -s "$target" "$target.new"; then
+        sudo rm -f "$target.new"; ok "PAM già a posto: $target"; return 0
     fi
+    # Sanity check: deve restare almeno una riga auth; con àncora, blocco presente e àncora preservata.
+    if ! sudo grep -q '^auth' "$target.new" \
+       || { [[ -n "$anchor" ]] && ! { sudo grep -q 'pam_fprintd[.]so' "$target.new" && sudo grep -qE "$anchor" "$target.new"; }; }; then
+        sudo rm -f "$target.new"; err "Sanity check fallito su $target: file INVARIATO."; return 1
+    fi
+    sudo cp -a "$target" "$target.archconfig.bak.$(date +%F-%H%M%S)"
+    sudo mv "$target.new" "$target"
+    ok "PAM aggiornato: $target (backup .archconfig.bak.*)"
 }
 
 step_pam() {
     info "Configurazione fingerprint + coperchio (PAM)"
-
     if [[ ! -x /usr/local/bin/check_lid.sh ]]; then
         warn "/usr/local/bin/check_lid.sh non presente: esegui prima il passo 'system'."
         return 1
     fi
-    if ! pacman -Qq fprintd >/dev/null 2>&1; then
-        warn "pacchetto 'fprintd' non installato: esegui prima il passo 'packages'."
-    fi
-
-    # Già configurati entrambi? niente da fare (evita anche il prompt).
-    if sudo grep -q "check_lid.sh" /etc/pam.d/system-auth 2>/dev/null \
-       && sudo grep -q "check_lid.sh" /etc/pam.d/sudo 2>/dev/null; then
-        ok "PAM già configurato (system-auth + sudo), niente da fare."
-        return 0
-    fi
+    pacman -Qq fprintd >/dev/null 2>&1 || warn "'fprintd' non installato: esegui prima il passo 'packages'."
 
     echo
-    warn "Sto per modificare file PAM. Una config errata può bloccare login/sudo."
+    warn "Sto per modificare file PAM. Una config errata può bloccare sudo."
     warn "Tieni aperta un'altra shell già autenticata e un TTY (Ctrl+Alt+F3) di sicurezza."
-    confirm "Procedo con la modifica di /etc/pam.d/{system-auth,sudo} ?" \
+    confirm "Procedo con /etc/pam.d/{sudo,polkit-1,system-auth} ?" \
         || { skip "PAM saltato su tua richiesta."; return 0; }
 
-    # system-auth: blocco impronta prima della prima riga 'auth ... pam_unix.so'.
-    pam_patch_fprint /etc/pam.d/system-auth '^auth.*pam_unix\.so'
-    # sudo: blocco impronta prima della riga 'auth ... include system-auth'.
-    pam_patch_fprint /etc/pam.d/sudo '^auth.*include.*system-auth'
+    # polkit-1 esiste solo in /usr/lib/pam.d: la copia in /etc ha la precedenza.
+    if [[ ! -e /etc/pam.d/polkit-1 && -e /usr/lib/pam.d/polkit-1 ]]; then
+        sudo cp /usr/lib/pam.d/polkit-1 /etc/pam.d/polkit-1
+    fi
+    # Impronta solo in sudo e polkit (finestre admin), prima di 'include system-auth'.
+    # NON in system-auth: lo usa anche il login grafico (attesa del dito e KWallet chiuso);
+    # login e blocco schermo usano già lo stack KDE 'kde-fingerprint'.
+    pam_fprint /etc/pam.d/sudo     '^auth.*include.*system-auth' || return 1
+    pam_fprint /etc/pam.d/polkit-1 '^auth.*include.*system-auth' || return 1
+    pam_fprint /etc/pam.d/system-auth || return 1   # solo pulizia: toglie blocchi vecchi
 
-    ok "PAM aggiornato. TESTA SUBITO in un'altra shell: 'sudo -k && sudo ls'"
+    ok "PAM aggiornato. TESTA SUBITO in un'altra shell: 'sudo -k && sudo true'"
 }
 
 # ---------------------------------------------------------------------------

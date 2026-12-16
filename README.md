@@ -37,7 +37,7 @@ cd ~/git/ArchConfig
 | `packages` | reinstalla i pacchetti repo (`packages/pacman.txt`) e AUR (`packages/aur.txt`), togliendo `power-profiles-daemon` che va in conflitto con `tlp-pd` |
 | `flatpak`  | aggiunge Flathub e installa le app Flatpak (`packages/flatpak.txt`: Bambu Studio, Gear Lever, emulatori, ecc.) |
 | `system`   | ripristina `/etc/plasmalogin.conf`, `check_lid.sh`, `tlp.d/10-flower.conf` (`/etc/tlp.conf` resta quello del pacchetto) |
-| `pam`      | aggiunge fingerprint+coperchio a `/etc/pam.d/system-auth` e `sudo` (patch idempotente, con backup; i file PAM non sono versionati) |
+| `pam`      | impronta+coperchio solo in `/etc/pam.d/sudo` e `polkit-1` (toglie la riga di `chwd` e i blocchi vecchi da `system-auth`; idempotente, con backup) |
 | `theming`  | ripristina look KDE/GTK/Kvantum + schema colori `MateriaDarkFlower`, **layout del pannello e applet**, **icona custom del launcher**, cursore WhiteSur, profilo Konsole, widget Fokus, profili energetici KDE |
 | `services` | abilita `tlp`, `tlp-pd`, `bluetooth`, `tailscaled` |
 
@@ -331,137 +331,54 @@ cat /proc/acpi/button/lid/*/state
 
 # 5. Configurazione PAM per fingerprint
 
-> 🤖 **Automatizzato**: `./install.sh pam` inserisce le righe in `system-auth` solo se mancano, con backup automatico e sanity-check. Le istruzioni manuali qui sotto servono solo come riferimento/recovery.
+> 🤖 **Automatizzato**: `./install.sh pam` fa tutto da solo, con backup automatico e sanity check. Si può rilanciare: se è già tutto a posto non tocca nulla. Le istruzioni qui sotto servono come riferimento e per il recovery.
 
-## Strategia consigliata
+## Strategia
 
-Usare una sola configurazione globale in `/etc/pam.d/system-auth`.
+Il blocco "coperchio + impronta" va **solo** in `/etc/pam.d/sudo` e `/etc/pam.d/polkit-1` (le finestre di amministrazione), subito prima di `auth include system-auth`.
 
-Non duplicare la configurazione anche in `/etc/pam.d/sudo`, salvo necessità specifiche.
+- **Non** va in `system-auth`. Quel file lo usa anche il login grafico: il login aspetterebbe il dito prima di controllare la password, e se entri con l'impronta KWallet resta chiuso. Login e blocco schermo usano già lo stack KDE `kde-fingerprint`.
+- CachyOS (`chwd`) aggiunge in cima a `sudo` la riga `auth sufficient pam_fprintd.so # chwd-fprintd`. Quella riga va **tolta**: viene prima del controllo del coperchio, quindi a coperchio chiuso sudo aspetterebbe il dito fino al timeout.
+- `polkit-1` esiste solo in `/usr/lib/pam.d/`: lo script lo copia in `/etc/pam.d/`, che ha la precedenza.
 
----
-
-## 5.1 Backup PAM
-
-```bash
-sudo cp /etc/pam.d/system-auth /etc/pam.d/system-auth.bak.$(date +%F-%H%M)
-sudo cp /etc/pam.d/sudo /etc/pam.d/sudo.bak.$(date +%F-%H%M)
-```
-
----
-
-## 5.2 Metodo A — configurazione globale consigliata
-
-Modificare:
-
-```bash
-sudo nano /etc/pam.d/system-auth
-```
-
-Nella sezione `auth`, inserire le due righe del controllo lid immediatamente prima della riga `pam_unix.so`.
-
-Esempio:
+Risultato atteso per `sudo` (`polkit-1` è uguale, con in più la riga `password`):
 
 ```pam
 #%PAM-1.0
-
-auth       required                    pam_faillock.so      preauth
-
-# Fingerprint solo se il lid è aperto.
-# Se check_lid.sh restituisce exit 1, viene saltata la riga pam_fprintd.so.
-auth       [success=ignore default=1]   pam_exec.so quiet /usr/local/bin/check_lid.sh
+# --- INIZIO LOGICA IMPRONTA (ArchConfig): coperchio chiuso -> salta impronta ---
+auth       [success=ignore default=1]  pam_exec.so quiet /usr/local/bin/check_lid.sh
 auth       sufficient                  pam_fprintd.so
-
-auth       [success=1 default=bad]      pam_unix.so          try_first_pass nullok
-auth       [default=die]               pam_faillock.so      authfail
-auth       optional                    pam_permit.so
-auth       required                    pam_env.so
+# --- FINE LOGICA IMPRONTA (ArchConfig) ---
+auth            include         system-auth
+account         include         system-auth
+session         include         system-auth
 ```
 
-Non sostituire l’intero file se la tua configurazione è diversa. Inserisci solo le due righe:
-
-```pam
-auth       [success=ignore default=1]   pam_exec.so quiet /usr/local/bin/check_lid.sh
-auth       sufficient                  pam_fprintd.so
-```
-
-prima della riga principale `pam_unix.so`.
+Se `check_lid.sh` fallisce (coperchio chiuso), `default=1` salta la riga dell'impronta e si passa subito alla password.
 
 ---
 
-## 5.3 Verificare `/etc/pam.d/sudo`
+## 5.1 Test
 
-Il file `/etc/pam.d/sudo` dovrebbe continuare a includere `system-auth`.
+Con il laptop aperto, deve chiedere l'impronta (e la password se l'impronta non va):
 
-Esempio minimale:
-
-```pam
-#%PAM-1.0
-auth       include      system-auth
-account    include      system-auth
-session    include      system-auth
+```bash
+sudo -k && sudo true
 ```
 
-Se `sudo` contiene già `pam_fprintd.so`, rimuovere la duplicazione per evitare doppie richieste fingerprint.
+Con il laptop chiuso o in dock, lo stesso comando deve chiedere subito la password, senza aspettare.
+
+Le impronte non sono nella repo: dopo una formattazione registrale con `fprintd-enroll`.
 
 ---
 
-## 5.4 Metodo B — solo `sudo`, alternativa
+## 5.2 Recovery in caso di errore PAM
 
-Usare questo metodo solo se vuoi il fingerprint esclusivamente per `sudo`.
-
-Modificare:
+Ogni modifica lascia un backup accanto al file (`*.archconfig.bak.DATA`). Da una TTY con root o da una live USB:
 
 ```bash
-sudo nano /etc/pam.d/sudo
-```
-
-Esempio:
-
-```pam
-#%PAM-1.0
-
-auth       [success=ignore default=1]   pam_exec.so quiet /usr/local/bin/check_lid.sh
-auth       sufficient                  pam_fprintd.so
-
-auth       include                     system-auth
-account    include                     system-auth
-session    include                     system-auth
-```
-
-In questo caso non aggiungere `pam_fprintd.so` in `system-auth`.
-
----
-
-## 5.5 Test
-
-Con laptop aperto:
-
-```bash
-sudo -k
-sudo ls
-```
-
-Dovrebbe richiedere impronta o password fallback.
-
-Con laptop chiuso / docked:
-
-```bash
-sudo -k
-sudo ls
-```
-
-Dovrebbe richiedere immediatamente la password, senza timeout fingerprint.
-
----
-
-## 5.6 Recovery in caso di errore PAM
-
-Da una TTY o live USB, ripristinare il backup:
-
-```bash
-sudo cp /etc/pam.d/system-auth.bak.DATA /etc/pam.d/system-auth
-sudo cp /etc/pam.d/sudo.bak.DATA /etc/pam.d/sudo
+sudo cp /etc/pam.d/sudo.archconfig.bak.DATA /etc/pam.d/sudo
+sudo cp /etc/pam.d/polkit-1.archconfig.bak.DATA /etc/pam.d/polkit-1
 ```
 
 Se `sudo` non funziona ma hai una shell root aperta, usa direttamente `cp`.
