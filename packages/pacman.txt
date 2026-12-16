@@ -233,6 +233,7 @@ sudo
 sysfsutils
 system-config-printer
 systemd-boot-manager
+tailscale
 telegram-desktop
 texinfo
 tk
