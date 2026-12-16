@@ -1,10 +1,22 @@
 [Keyboard]
 NumLock=0
 
+[Libinput][1267][12693][ELAN06D8:00 04F3:3195 Mouse]
+PointerAccelerationProfile=2
+ScrollFactor=0.5
+
 [Libinput][1267][12693][ELAN06D8:00 04F3:3195 Touchpad]
 ClickMethod=2
 DisableWhileTyping=false
 NaturalScroll=true
+PointerAccelerationProfile=2
+ScrollFactor=0.75
+
+[Libinput][16700][12314][PixArt Dell MS116 USB Optical Mouse]
+ScrollFactor=0.75
+
+[Libinput][2][10][TPPS/2 Elan TrackPoint]
+ScrollFactor=0.5
 
 [Libinput][6127][24717][PixArt Lenovo USB Optical Mouse]
 ScrollMethod=0

@@ -85,8 +85,6 @@ step_system() {
         sudo install -m "${SYSTEM_MODES[$rel]:-644}" -o root -g root "$src" "$dst"
         ok "$dst"
     done
-    info "Ricarico systemd-logind (gestione coperchio)"
-    sudo systemctl kill -s HUP systemd-logind 2>/dev/null || true
 }
 
 # ---------------------------------------------------------------------------
@@ -176,25 +174,10 @@ step_theming() {
         [[ -e "$src" ]] || { skip "non nel repo: $rel"; continue; }
         mkdir -p "$(dirname "$dst")"
         backup_existing "$dst" "$src"
-        cp -a "$src" "$dst"
+        cp -aT "$src" "$dst"
         ok "$rel"
     done
 
-    # Wallpaper del desktop (referenziati dal pannello): ricopiati dal pacchetto
-    # cachyos-wallpapers, così non appesantiscono il git ed evitano icone/sfondi rotti.
-    info "Ripristino wallpaper desktop da $WALLPAPER_PKG_DIR"
-    if [[ -d "$WALLPAPER_PKG_DIR" ]]; then
-        mkdir -p "$WALLPAPER_DEST_DIR"
-        for w in "${CACHY_WALLPAPERS[@]}"; do
-            if [[ -f "$WALLPAPER_PKG_DIR/$w.jpg" ]]; then
-                cp -an "$WALLPAPER_PKG_DIR/$w.jpg" "$WALLPAPER_DEST_DIR/$w.jpg" && ok "wallpaper $w.jpg"
-            else
-                skip "non nel pacchetto: $w.jpg"
-            fi
-        done
-    else
-        warn "$WALLPAPER_PKG_DIR assente: installa prima 'cachyos-wallpapers' (passo packages)."
-    fi
 
     # Avatar utente (immagine account) via AccountsService.
     set_avatar

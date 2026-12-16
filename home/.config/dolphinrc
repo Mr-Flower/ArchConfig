@@ -1,0 +1,22 @@
+MenuBar=Disabled
+
+[ExtractDialog]
+1920x1200 screen: Height=600
+1920x1200 screen: Width=1280
+
+[General]
+Version=202
+ViewPropsTimestamp=2026,5,10,9,5,28.594
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[Notification Messages]
+warnAboutRisksBeforeActingAsAdmin=false
+
+[PreviewSettings]
+Plugins=jpegthumbnail,kraorathumbnail,mobithumbnail,fontthumbnail,windowsimagethumbnail,windowsexethumbnail,imagethumbnail,rawthumbnail,opendocumentthumbnail,ffmpegthumbs,appimagethumbnail,audiothumbnail,djvuthumbnail,gsthumbnail,ebookthumbnail,directorythumbnail,blenderthumbnail,cursorthumbnail,svgthumbnail,comicbookthumbnail,exrthumbnail,ffmpegthumbnailer,glycin-svg,gsf-office,glycin-jxl,glycin-image-rs,glycin-heif

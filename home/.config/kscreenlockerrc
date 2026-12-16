@@ -3,5 +3,5 @@ Autolock=false
 Timeout=0
 
 [Greeter][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/cachyos-wallpapers/cachy-purple.jpg
-PreviewImage=file:///usr/share/wallpapers/cachyos-wallpapers/cachy-purple.jpg
+Image=file:///usr/share/wallpapers/cachyos-wallpapers/Cachy_Topography.jpg
+PreviewImage=file:///usr/share/wallpapers/cachyos-wallpapers/Cachy_Topography.jpg

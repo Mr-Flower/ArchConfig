@@ -1,0 +1,6 @@
+[Layout]
+DisplayNames=,,
+LayoutDefaultGlobal=1
+LayoutList=gb,us,it
+Use=true
+VariantList=extd,alt-intl,

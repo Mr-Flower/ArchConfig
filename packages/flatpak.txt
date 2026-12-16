@@ -1,7 +1,7 @@
 com.bambulab.BambuStudio
-com.calibre_ebook.calibre
 com.rustdesk.RustDesk
 com.steamgriddb.SGDBoop
+io.github.TeamWheelWizard.WheelWizard
 it.mijorus.gearlever
 org.DolphinEmu.dolphin-emu
 org.libretro.RetroArch

@@ -36,9 +36,9 @@ cd ~/git/ArchConfig
 |---|---|
 | `packages` | reinstalla i pacchetti repo (`packages/pacman.txt`) e AUR (`packages/aur.txt`) |
 | `flatpak`  | aggiunge Flathub e installa le app Flatpak (`packages/flatpak.txt`: Bambu Studio, Gear Lever, calibre, RustDesk, ecc.) |
-| `system`   | ripristina `/etc/plasmalogin.conf`, `check_lid.sh`, `tlp.conf` |
-| `pam`      | aggiunge fingerprint+coperchio a `/etc/pam.d/system-auth` (patch idempotente, con backup) |
-| `theming`  | ripristina look KDE/GTK/Kvantum + schema colori `MateriaDarkFlower`, **layout del pannello e applet**, **icona custom del launcher**, e ricopia i wallpaper |
+| `system`   | ripristina `/etc/plasmalogin.conf`, `check_lid.sh`, `tlp.d/10-flower.conf` (`/etc/tlp.conf` resta quello del pacchetto) |
+| `pam`      | aggiunge fingerprint+coperchio a `/etc/pam.d/system-auth` e `sudo` (patch idempotente, con backup; i file PAM non sono versionati) |
+| `theming`  | ripristina look KDE/GTK/Kvantum + schema colori `MateriaDarkFlower`, **layout del pannello e applet**, **icona custom del launcher**, cursore WhiteSur, profilo Konsole, widget Fokus, profili energetici KDE |
 | `services` | abilita `tlp`, `bluetooth`, `tailscaled` |
 
 Puoi anche eseguire singoli passi:
@@ -129,9 +129,11 @@ Modificare PAM in modo errato può bloccare `sudo`, login grafico o lock screen.
 
 # 1. Gestione energetica con TLP
 
-> 🤖 **Automatizzato**: `./install.sh packages services` installa TLP e abilita i servizi; `tlp.conf` è ripristinato da `./install.sh system`.
+> 🤖 **Automatizzato**: `./install.sh packages services` installa TLP e abilita i servizi; `./install.sh system` installa `/etc/tlp.d/10-flower.conf`, `./install.sh theming` i profili KDE (`powerdevilrc`).
 
 TLP consente di ottimizzare automaticamente i consumi energetici del ThinkPad.
+
+Le impostazioni personali stanno **solo** nel drop-in `/etc/tlp.d/10-flower.conf`: tre profili (`_ON_PRF` Prestazioni a mano, `_ON_BAL` Bilanciato a corrente, `_ON_SAV` Risparmio a batteria) e soglie di carica 80–85%. `/etc/tlp.conf` va lasciato quello del pacchetto: TLP lo legge dopo i drop-in e ne sovrascriverebbe i valori. KDE (`powerdevilrc`: AC → balanced, batteria → power-saver) e TLP (`TLP_PROFILE_AC/BAT`) devono scegliere gli stessi profili.
 
 ## 1.1 Pacchetti necessari
 
@@ -631,7 +633,7 @@ Aggiungere `ktailctl`.
 
 # 9. KDE Plasma: tema, coerenza grafica e Wayland
 
-> 🤖 **Automatizzato**: `./install.sh theming` ripristina il look (kdeglobals, kwinrc, Kvantum, GTK), lo schema colori `MateriaDarkFlower`, il **layout del pannello/applet** (`plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc`), l'**icona custom del launcher** (`~/Immagini/img/start-here-cachyos-min.svg`), l'**immagine dell'account utente** (`pig.jpg`, impostata via AccountsService) e ricopia i wallpaper dal pacchetto `cachyos-wallpapers`. Dopo, fai logout/login.
+> 🤖 **Automatizzato**: `./install.sh theming` ripristina il look (kdeglobals, kwinrc, Kvantum, GTK), lo schema colori `MateriaDarkFlower`, il **layout del pannello/applet** (`plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc`), l'**icona custom del launcher** (`~/Immagini/img/start-here-cachyos-min.svg`), l'**immagine dell'account utente** (`pig.jpg`, impostata via AccountsService), il cursore `WhiteSur-cursors`, il profilo Konsole `Flower`, il widget Fokus e le scorciatoie. Gli sfondi usati vengono dal pacchetto `cachyos-wallpapers`. Dopo, fai logout/login.
 >
 > 🟢 **App Flatpak** (Bambu Studio, Gear Lever, calibre, RustDesk, Dolphin, RetroArch, PPSSPP): `./install.sh flatpak`. Steam e OnlyOffice sono nativi e arrivano col passo `packages`.
 
@@ -773,10 +775,11 @@ Questa sezione è la parte "automatica" descritta nell'[Avvio rapido](#-avvio-ra
 Tutti i file tracciati sono elencati negli array dentro `scripts/lib.sh`:
 
 - `SYSTEM_FILES` → file in `/etc`, `/usr/local/bin` (ripristinati per copia)
-- `PAM_FILES` → file PAM (solo backup; ripristino tramite patch idempotente)
-- `HOME_FILES` → dotfile in `~` (look KDE/GTK)
+- `HOME_FILES` → dotfile e cartelle in `~` (look KDE/GTK, cursore, profilo Konsole, widget)
 
 Per tracciare un nuovo file basta aggiungerlo all'array giusto e rilanciare `./backup.sh`.
+
+I pacchetti installati ma da non reinstallare dopo una formattazione vanno in `packages/exclude.txt`: `backup.sh` li toglie dalle liste.
 
 ## 13.2 Aggiornare lo stato dopo una modifica
 

@@ -39,7 +39,7 @@ confirm() {
 backup_existing() {
     local dst="$1" src="$2" pfx="${3:-}"
     $pfx test -e "$dst" || return 0
-    $pfx cmp -s "$src" "$dst" && return 0   # identico: nessun backup
+    $pfx diff -rq "$src" "$dst" >/dev/null 2>&1 && return 0   # identico (file o cartella): nessun backup
     local bak
     bak="$dst.archconfig.bak.$(date +%F-%H%M%S)"
     $pfx cp -a "$dst" "$bak" && warn "backup creato: $bak"
@@ -103,16 +103,8 @@ export REPO
 # Percorso relativo a / (e a system/ dentro il repo).
 SYSTEM_FILES=(
     "etc/plasmalogin.conf"
-    "etc/tlp.conf"
     "etc/tlp.d/10-flower.conf"
     "usr/local/bin/check_lid.sh"
-)
-
-# File PAM: il ripristino NON avviene per sovrascrittura (pericoloso) bensì
-# tramite patch idempotente in step_pam (sia system-auth che sudo). Vedi pam_*.
-PAM_FILES=(
-    "etc/pam.d/system-auth"
-    "etc/pam.d/sudo"
 )
 
 # Dotfiles utente (look KDE/GTK/Kvantum + schema colori personale).
@@ -135,8 +127,22 @@ HOME_FILES=(
     # Layout pannello: posizione elementi, applet, e icona del launcher
     ".config/plasma-org.kde.plasma.desktop-appletsrc"
     ".config/plasmashellrc"
+    # Profili energetici KDE (AC=balanced, batteria=power-saver): vanno in coppia
+    # con TLP_PROFILE_AC/BAT in /etc/tlp.d/10-flower.conf
+    ".config/powerdevilrc"
+    # Scorciatoie, layout tastiera, regole finestre, Konsole, Dolphin
+    ".config/kglobalshortcutsrc"
+    ".config/kxkbrc"
+    ".config/kwinrulesrc"
+    ".config/konsolerc"
+    ".config/dolphinrc"
     # Icona custom del launcher (Kickoff) in basso a sinistra
     "Immagini/img/start-here-cachyos-min.svg"
+    # Cursore (non è nei repo), profilo Konsole, widget Fokus del pannello.
+    # Sono cartelle: copiate intere con cp -aT.
+    ".icons/WhiteSur-cursors"
+    ".local/share/konsole/Flower.profile"
+    ".local/share/plasma/plasmoids/com.dv.fokus"
     # Immagine dell'account utente (avatar). Vedi step_theming -> AccountsService
     "Immagini/img/pig.jpg"
 )
@@ -144,11 +150,6 @@ HOME_FILES=(
 # Sorgente dell'avatar utente (impostato via AccountsService da install.sh).
 AVATAR_SRC_REL="Immagini/img/pig.jpg"
 
-# Wallpaper del desktop referenziati dal pannello: NON versionati (identici a
-# quelli del pacchetto cachyos-wallpapers), vengono ricopiati da install.sh.
-CACHY_WALLPAPERS=(cachy-blue cachy-dark cachy-emerald-dark cachy-purple cachy-sunset)
-WALLPAPER_PKG_DIR="/usr/share/wallpapers/cachyos-wallpapers"
-WALLPAPER_DEST_DIR="$HOME/Immagini/wallpapers"
 
 # File con permessi speciali da forzare in fase di install (path -> mode).
 declare -A SYSTEM_MODES=(

@@ -1,0 +1,27 @@
+# Pacchetti installati sul PC ma da NON reinstallare dopo una formattazione.
+# backup.sh li toglie da pacman.txt / aur.txt. Un nome per riga.
+# giochini da terminale
+cmatrix
+sl
+cbonsai
+# recupero dati occasionale
+ddrescue
+testdisk
+# reverse engineering / sicurezza
+aircrack-ng
+ghidra
+jadx
+android-apktool-bin
+# doppioni
+google-chrome
+zapzap
+portproton
+anydesk-bin
+# font MS per lingue asiatiche e altre (basta ttf-ms-win11-auto)
+ttf-ms-win11-auto-japanese
+ttf-ms-win11-auto-korean
+ttf-ms-win11-auto-other
+ttf-ms-win11-auto-sea
+ttf-ms-win11-auto-thai
+ttf-ms-win11-auto-zh_cn
+ttf-ms-win11-auto-zh_tw

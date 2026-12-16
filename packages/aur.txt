@@ -1,10 +1,10 @@
-anydesk-bin
 epson-inkjet-printer-escpr2
-google-chrome
+et8500-linux-driver
 inputactions-kwin
 ktailctl
-portproton
-turboprint
+nordvpn-bin
+nordvpn-gui-bin
+ttf-ms-win11-auto
 visual-studio-code-bin
 z-library-bin
-zapzap
+zapfast-bin

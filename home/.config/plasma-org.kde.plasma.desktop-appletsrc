@@ -19,8 +19,8 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][23][Applets][24][Configuration]
-popupHeight=549
-popupWidth=695
+popupHeight=552
+popupWidth=723
 
 [Containments][23][Applets][24][Configuration][ConfigDialog]
 DialogHeight=540
@@ -47,7 +47,7 @@ immutability=1
 plugin=org.kde.plasma.icontasks
 
 [Containments][23][Applets][26][Configuration][General]
-launchers=applications:org.kde.konsole.desktop,preferred://filemanager,applications:google-chrome.desktop
+launchers=applications:org.kde.konsole.desktop,preferred://filemanager,applications:brave-browser.desktop
 
 [Containments][23][Applets][27]
 immutability=1
@@ -112,15 +112,15 @@ migrated=true
 
 [Containments][23][Applets][28][Applets][38]
 immutability=1
-plugin=org.kde.plasma.cameraindicator
+plugin=org.kde.plasma.printmanager
 
 [Containments][23][Applets][28][Applets][39]
 immutability=1
-plugin=org.kde.plasma.weather
+plugin=org.kde.plasma.cameraindicator
 
 [Containments][23][Applets][28][Applets][40]
 immutability=1
-plugin=org.kde.plasma.battery
+plugin=org.kde.plasma.weather
 
 [Containments][23][Applets][28][Applets][40][Configuration][General]
 showPercentage=true
@@ -133,6 +133,10 @@ plugin=org.kde.plasma.brightness
 immutability=1
 plugin=org.kde.plasma.networkmanagement
 
+[Containments][23][Applets][28][Applets][43]
+immutability=1
+plugin=org.kde.plasma.dwellclicker
+
 [Containments][23][Applets][28][Applets][44]
 immutability=1
 plugin=org.kde.plasma.bluetooth
@@ -141,13 +145,20 @@ plugin=org.kde.plasma.bluetooth
 immutability=1
 plugin=org.kde.plasma.mediacontroller
 
+[Containments][23][Applets][28][Applets][59]
+immutability=1
+plugin=org.kde.plasma.battery
+
+[Containments][23][Applets][28][Applets][59][Configuration][General]
+showPercentage=true
+
 [Containments][23][Applets][28][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][28][General]
-extraItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.weather
-knownItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.weather
+extraItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.plasma.dwellclicker
+knownItems=org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.volume,org.kde.kdeconnect,org.kde.plasma.keyboardindicator,org.kde.plasma.bluetooth,org.kde.plasma.weather,org.kde.plasma.printmanager,org.kde.plasma.dwellclicker
 
 [Containments][23][Applets][38]
 immutability=1
@@ -179,6 +190,11 @@ popupWidth=324
 [Containments][23][Applets][49][Configuration][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
+
+[Containments][23][Applets][49][Configuration][General]
+focus_time=60
+number_of_sessions=1
+short_break_time=20
 
 [Containments][23][Applets][58]
 immutability=1
@@ -219,16 +235,17 @@ DialogWidth=810
 
 [Containments][43][General]
 changedPositions={}
-lastResolution=1920x1200
-positions={"1600x1000":["1","14"],"1920x1080":["1","17","desktop:/Stickers.pdf","1","12","desktop:/proxxied-golgari-gardens_2026-06-11_fronts.pdf","1","15","desktop:/fantacarmen.pdf","1","13"],"1920x1200":["1","17"],"2327x1309":["1","21","desktop:/fantacarmen.pdf","1","13","desktop:/proxxied-golgari-gardens_2026-06-11_fronts.pdf","1","15","desktop:/Stickers.pdf","1","12"],"2560x1440":["1","23","desktop:/slot_00","0","0","desktop:/KBM UI v0.3a","0","1"]}
+lastResolution=2560x1440
+positions={"1536x864":["1","14","desktop:/Stickers.pdf","1","12","desktop:/fantacarmen.pdf","1","13","desktop:/proxxied-golgari-gardens_2026-06-11_fronts.pdf","1","15"],"1600x1000":["1","14"],"1920x1080":["1","17","desktop:/Untitled-1.pdf","0","0","desktop:/Magic The Gathering Online .appref-ms","0","1","desktop:/chrome-dnloaikppimlomcfeklionnhalojjoam-Default.desktop","0","0","desktop:/Stickers.pdf","1","12","desktop:/fantacarmen.pdf","1","13","desktop:/proxxied-golgari-gardens_2026-06-11_fronts.pdf","1","15"],"1920x1200":["1","17"],"2327x1309":["1","21","desktop:/fantacarmen.pdf","1","13","desktop:/proxxied-golgari-gardens_2026-06-11_fronts.pdf","1","15","desktop:/Stickers.pdf","1","12"],"2560x1440":["1","23"]}
 sortMode=-1
 
 [Containments][43][Wallpaper][org.kde.image][General]
-Image=/home/flower/Immagini/wallpapers/cachy-purple.jpg
+Image=file:///usr/share/wallpapers/cachyos-wallpapers/Cachy_Topography.jpg
 SlidePaths=/usr/share/wallpapers/
 
 [Containments][45]
 ItemGeometries-1920x1080=
+ItemGeometries-2560x1440=
 ItemGeometriesHorizontal=
 activityId=0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1
 formfactor=0
@@ -243,7 +260,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][45][Wallpaper][org.kde.image][General]
-Image=/home/flower/Immagini/wallpapers/cachy-purple.jpg
+Image=/home/flower/Downloads/w7l4mqi6ouzh1.jpeg
 SlidePaths=/usr/share/wallpapers/
 
 [Containments23Appletsts][51][Configuration][General]
@@ -251,4 +268,4 @@ floating=true
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=
+screenMapping=desktop:/SIMONE.mp4,0,0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1,desktop:/Università,0,0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1,desktop:/Presenze DIRITTO,0,0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1,http://desktop//File di testo.txt,0,0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1,desktop:/Scotellaro.mp4,0,0f57f0aa-09ed-4009-b8eb-e80bd55e6dd1

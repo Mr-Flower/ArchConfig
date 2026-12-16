@@ -21,9 +21,9 @@ copy_in() {
     mkdir -p "$(dirname "$dst")"
     # Prova senza privilegi (i file /etc qui sono leggibili da tutti). Usa sudo
     # SOLO se la copia normale fallisce, così non parte la richiesta impronta/sudo.
-    if cp -a "$src" "$dst" 2>/dev/null; then
+    if cp -aT "$src" "$dst" 2>/dev/null; then
         ok "$src"
-    elif sudo cp -a "$src" "$dst"; then
+    elif sudo cp -aT "$src" "$dst"; then
         sudo chown -R "$USER:$(id -gn)" "$dst" 2>/dev/null || true
         ok "$src (via sudo)"
     else
@@ -32,7 +32,7 @@ copy_in() {
 }
 
 info "Backup file di sistema (/etc, /usr/local/bin)"
-for rel in "${SYSTEM_FILES[@]}" "${PAM_FILES[@]}"; do
+for rel in "${SYSTEM_FILES[@]}"; do
     copy_in "/$rel" "$REPO/system/$rel"
 done
 
@@ -42,14 +42,16 @@ for rel in "${HOME_FILES[@]}"; do
 done
 
 info "Aggiorno liste pacchetti"
+# Toglie i pacchetti elencati in packages/exclude.txt (commenti ignorati).
+pkgs_kept() { "$@" | grep -vxFf <(grep -vE '^\s*(#|$)' "$REPO/packages/exclude.txt"); }
 # Scrittura atomica (tmp + mv): se il comando fallisce il file NON viene
 # troncato a zero byte, così non si perde la lista precedente.
-if write_atomic "$REPO/packages/pacman.txt" pacman -Qqen; then
+if write_atomic "$REPO/packages/pacman.txt" pkgs_kept pacman -Qqen; then
     ok "packages/pacman.txt ($(wc -l < "$REPO/packages/pacman.txt"))"
 else
     err "aggiornamento pacman.txt fallito (lista precedente preservata)"
 fi
-if write_atomic "$REPO/packages/aur.txt" pacman -Qqem; then
+if write_atomic "$REPO/packages/aur.txt" pkgs_kept pacman -Qqem; then
     ok "packages/aur.txt ($(wc -l < "$REPO/packages/aur.txt"))"
 else
     err "aggiornamento aur.txt fallito (lista precedente preservata)"

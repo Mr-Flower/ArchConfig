@@ -106,7 +106,8 @@ ForegroundVisited=173,101,175
 
 [General]
 AccentColor=146,110,228
-BrowserApplication=google-chrome.desktop
+BrowserApplication=brave-browser.desktop
+ColorScheme=MateriaDarkFlower
 ColorSchemeHash=431acbc9e57a431b3b9dfa2dd1dfd80cf6e64784
 LastUsedCustomAccentColor=146,110,228
 UseSystemBell=true
@@ -133,8 +134,8 @@ widgetStyle=Breeze
 [KFileDialog Settings]
 Allow Expansion=false
 Automatically select filename extension=true
-Breadcrumb Navigation=true
-Decoration position=0
+Breadcrumb Navigation=false
+Decoration position=2
 Show Full Path=false
 Show Inline Previews=true
 Show Preview=false
@@ -149,6 +150,7 @@ View Style=DetailTree
 
 [KScreen]
 ScreenScaleFactors=eDP-1=1;
+XwaylandClientsScale=false
 
 [KShortcutsDialog Settings]
 Dialog Size=600,480
@@ -156,6 +158,9 @@ Dialog Size=600,480
 [PreviewSettings]
 EnableRemoteFolderThumbnail=false
 MaximumRemoteSize=0
+
+[Sounds]
+Enable=false
 
 [WM]
 activeBackground=39,39,39
