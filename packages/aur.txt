@@ -2,6 +2,7 @@ anydesk-bin
 epson-inkjet-printer-escpr2
 et8500-linux-driver
 inputactions-kwin
+klassy-bin
 ktailctl
 nordvpn-bin
 nordvpn-gui-bin

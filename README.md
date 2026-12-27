@@ -38,7 +38,7 @@ cd ~/git/ArchConfig
 | `flatpak`  | aggiunge Flathub e installa le app Flatpak (`packages/flatpak.txt`: Bambu Studio, Gear Lever, emulatori, ecc.) |
 | `system`   | ripristina `/etc/plasmalogin.conf`, `check_lid.sh`, `tlp.d/10-flower.conf` (`/etc/tlp.conf` resta quello del pacchetto) |
 | `pam`      | impronta+coperchio solo in `/etc/pam.d/sudo` e `polkit-1` (toglie la riga di `chwd` e i blocchi vecchi da `system-auth`; idempotente, con backup) |
-| `theming`  | ripristina look KDE/GTK/Kvantum + schema colori `MateriaDarkFlower`, **layout del pannello e applet**, **icona custom del launcher**, cursore WhiteSur, profilo Konsole, widget Fokus, profili energetici KDE |
+| `theming`  | ripristina look KDE/GTK, applica il tema Klassy (`tema.sh`), **layout del pannello e applet**, **icona custom del launcher**, cursore WhiteSur, profilo Konsole, widget Fokus, profili energetici KDE |
 | `services` | abilita `tlp`, `tlp-pd`, `bluetooth`, `tailscaled` |
 
 Puoi anche eseguire singoli passi:
@@ -48,6 +48,17 @@ Puoi anche eseguire singoli passi:
 ./install.sh packages system  # solo pacchetti + file di sistema
 ASSUME_YES=1 ./install.sh      # senza conferme (sconsigliato per PAM)
 ```
+
+### Solo il tema, su un altro PC
+
+```bash
+git clone https://github.com/Mr-Flower/ArchConfig.git ~/git/ArchConfig
+~/git/ArchConfig/tema.sh
+```
+
+Funziona su qualsiasi PC con KDE Plasma 6.6+ e non tocca pannelli, scorciatoie o hardware.
+Su Arch/CachyOS installa anche Klassy da AUR; sulle altre distro va installato prima
+([istruzioni](https://github.com/paulmcauley/klassy#installation)).
 
 ### Salvare lo stato attuale nella repo
 
@@ -64,6 +75,7 @@ git push               # invia su GitHub
 
 ```
 install.sh        bootstrap post-formattazione
+tema.sh           applica solo il tema (Klassy), anche su altri PC
 backup.sh         cattura lo stato attuale nella repo
 scripts/lib.sh    helper + MANIFEST dei file tracciati (unico punto da aggiornare)
 packages/         liste pacchetti pacman + AUR + flatpak (rigenerate da backup.sh)
@@ -440,10 +452,6 @@ sudo pacman -S --needed \
   tailscale \
   telegram-desktop \
   vlc \
-  kvantum \
-  materia-kde \
-  materia-gtk-theme \
-  kvantum-theme-materia \
   fwupd \
   bluez \
   bluez-utils \
@@ -462,7 +470,8 @@ yay -S --needed \
   visual-studio-code-bin \
   tlpui \
   zapzap \
-  protonplus
+  protonplus \
+  klassy-bin
 ```
 
 ## 7.3 Descrizione pacchetti
@@ -473,10 +482,7 @@ yay -S --needed \
 | `ktailctl` | GUI per Tailscale |
 | `visual-studio-code-bin` | VS Code ufficiale Microsoft |
 | `tlpui` | GUI per TLP |
-| `kvantum` | engine temi Qt |
-| `materia-kde` | tema KDE Materia |
-| `materia-gtk-theme` | tema GTK Materia |
-| `kvantum-theme-materia` | tema Kvantum Materia |
+| `klassy-bin` | tema KDE Klassy (bordi, stile app, icone) |
 | `vlc` | media player |
 | `zapzap` | client WhatsApp desktop |
 | `telegram-desktop` | client Telegram |
@@ -550,54 +556,26 @@ Aggiungere `ktailctl`.
 
 # 9. KDE Plasma: tema, coerenza grafica e Wayland
 
-> 🤖 **Automatizzato**: `./install.sh theming` ripristina il look (kdeglobals, kwinrc, Kvantum, GTK), lo schema colori `MateriaDarkFlower`, il **layout del pannello/applet** (`plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc`), l'**icona custom del launcher** (`~/Immagini/img/start-here-cachyos-min.svg`), l'**immagine dell'account utente** (`pig.jpg`, impostata via AccountsService), il cursore `WhiteSur-cursors`, il profilo Konsole `Flower`, il widget Fokus e le scorciatoie. Gli sfondi usati vengono dal pacchetto `cachyos-wallpapers`. Dopo, fai logout/login.
+> 🤖 **Automatizzato**: `./install.sh theming` ripristina il look (kdeglobals, kwinrc, GTK) e applica il tema Klassy con `tema.sh`, il **layout del pannello/applet** (`plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc`), l'**icona custom del launcher** (`~/Immagini/img/start-here-cachyos-min.svg`), l'**immagine dell'account utente** (`pig.jpg`, impostata via AccountsService), il cursore `WhiteSur-cursors`, il profilo Konsole `Flower`, il widget Fokus e le scorciatoie. Gli sfondi usati vengono dal pacchetto `cachyos-wallpapers`. Dopo, fai logout/login.
 >
 > 🟢 **App Flatpak** (Bambu Studio, Gear Lever, calibre, RustDesk, Dolphin, RetroArch, PPSSPP): `./install.sh flatpak`. Steam e OnlyOffice sono nativi e arrivano col passo `packages`.
 
-## 9.1 Tema Materia + Kvantum
+## 9.1 Tema Klassy
 
-Pacchetti:
+`./tema.sh` applica tutto. Impostazioni usate:
 
-```bash
-sudo pacman -S --needed kvantum materia-kde materia-gtk-theme kvantum-theme-materia
-```
-
-Aprire:
-
-```bash
-kvantummanager
-```
-
-Selezionare un tema Materia, ad esempio:
-
-```text
-Materia
-MateriaDark
-MateriaLight
-```
-
-Poi in KDE:
-
-```text
-Impostazioni di sistema → Aspetto
-```
-
-Configurare:
-
-| Area | Valore consigliato |
+| Area | Valore |
 |---|---|
-| Tema globale | Materia o Breeze Dark |
-| Stile applicazioni | Kvantum |
-| Colori | Materia Dark / Breeze Dark |
-| Icone | Breeze o Papirus |
-| GTK | Materia GTK |
-| Decorazioni finestre | Materia / Breeze |
+| Tema globale, stile applicazioni, decorazioni | Klassy (scuro, pannello in basso) |
+| Colori | `MateriaDarkFlower` |
+| Icone | Papirus Dark |
+| Cursori | WhiteSur |
+| GTK (anche Flatpak) | Breeze |
 
-Installazione opzionale Papirus:
+Pulsanti e bordi si cambiano da **Klassy Settings**. Per salvare le modifiche nella repo: `./backup.sh`.
 
-```bash
-sudo pacman -S --needed papirus-icon-theme
-```
+Se dopo un aggiornamento di Plasma spariscono i bordi, selezionare Breeze in
+*Impostazioni di sistema → Colori e temi → Decorazioni delle finestre* finché `klassy-bin` non viene aggiornato.
 
 ## 9.2 Verificare sessione Wayland
 

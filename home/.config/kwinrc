@@ -1,6 +1,7 @@
 [Desktops]
 Id_1=3bc7b075-815d-49f9-b387-491b422f0dee
-Number=1
+Id_2=2c46f0a8-1d08-40f0-b14c-d7f44298fa0d
+Number=2
 Rows=1
 
 [Effect-zoom]
@@ -38,6 +39,30 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][2824cc9a-9e61-407f-87b3-ba1a7e2f94a4]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][3470cdb8-2aa1-40ee-a671-6bc03013d033]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][4bb59bbe-481b-482f-84cd-717e8d8b7151]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][65e04d91-de22-42e5-9a03-8ba67cd66c84]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][9209ff76-59b0-4fa7-8da2-8ce8889fa289]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][2c46f0a8-1d08-40f0-b14c-d7f44298fa0d][bd699cfd-c3c0-4d34-9394-30108318af4c]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][36cb8a00-d4d0-4cc4-815f-a15db9f0a4d1][a2921cc2-38d6-4c2d-99af-a81a185dd95d]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -51,6 +76,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][3bc7b075-815d-49f9-b387-491b422f0dee][2824cc9a-9e61-407f-87b3-ba1a7e2f94a4]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][3bc7b075-815d-49f9-b387-491b422f0dee][3470cdb8-2aa1-40ee-a671-6bc03013d033]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -75,6 +104,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][3bc7b075-815d-49f9-b387-491b422f0dee][90b5f8ae-0379-486d-8893-57dc407fac9b]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][3bc7b075-815d-49f9-b387-491b422f0dee][9209ff76-59b0-4fa7-8da2-8ce8889fa289]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
@@ -135,6 +168,7 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [org.kde.kdecoration2]
-ButtonsOnLeft=E
-library=org.kde.kwin.aurorae.v2
-theme=__aurorae__svg__Materia-Dark
+BorderSize=Normal
+BorderSizeAuto=false
+ButtonsOnLeft=
+ButtonsOnRight=IAX

@@ -1,0 +1,17 @@
+[ButtonBehaviour]
+LockCloseButtonBehaviourActive=false
+LockCloseButtonBehaviourInactive=false
+
+[Global]
+LookAndFeelSet=org.kde.klassydarkbottompanel.desktop
+MigratedPre674=true
+
+[SystemIconGeneration]
+KlassyDarkIconThemeInherits=Papirus-Dark
+KlassyIconThemeInherits=Papirus-Light
+
+[Windeco]
+ButtonShape=FullHeightRoundedRectangle
+
+[WindowOutlineStyle]
+ColorizeWindowOutlineWithButton=false

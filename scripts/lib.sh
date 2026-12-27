@@ -113,7 +113,7 @@ SYSTEM_FILES=(
     "usr/local/bin/check_lid.sh"
 )
 
-# Dotfiles utente (look KDE/GTK/Kvantum + schema colori personale).
+# Dotfiles utente (look KDE/GTK/Klassy).
 # Percorso relativo a $HOME (e a home/ dentro il repo).
 HOME_FILES=(
     ".config/kdeglobals"
@@ -128,7 +128,7 @@ HOME_FILES=(
     ".config/gtkrc"
     ".config/gtk-3.0/settings.ini"
     ".config/gtk-4.0/settings.ini"
-    ".config/Kvantum/kvantum.kvconfig"
+    ".config/klassy/klassyrc"
     ".local/share/color-schemes/MateriaDarkFlower.colors"
     # Layout pannello: posizione elementi, applet, e icona del launcher
     ".config/plasma-org.kde.plasma.desktop-appletsrc"

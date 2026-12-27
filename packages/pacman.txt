@@ -25,18 +25,15 @@ breeze-gtk
 btop
 btrfs-progs
 cachy-update
-cachyos-emerald-kde-theme-git
 cachyos-gaming-applications
 cachyos-gaming-meta
 cachyos-hello
 cachyos-hooks
-cachyos-iridescent-kde
 cachyos-kde-settings
 cachyos-kernel-manager
 cachyos-keyring
 cachyos-micro-settings
 cachyos-mirrorlist
-cachyos-nord-kde-theme-git
 cachyos-packageinstaller
 cachyos-plymouth-bootanimation
 cachyos-plymouth-theme
@@ -127,7 +124,6 @@ krdc
 krdp
 kscreen
 ksshaskpass
-kvantum-theme-materia
 kwallet-pam
 kwalletmanager
 less
@@ -152,8 +148,6 @@ lvm2
 man-db
 man-pages
 mariadb
-materia-gtk-theme
-materia-kde
 mdadm
 meld
 mesa

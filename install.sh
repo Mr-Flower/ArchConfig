@@ -166,6 +166,8 @@ step_theming() {
         ok "$rel"
     done
 
+    # Il tema va applicato, non solo copiato: parte sta in ~/.config/kdedefaults.
+    "$REPO/tema.sh" || warn "tema non applicato: rilancia ./tema.sh dentro Plasma"
 
     # Avatar utente (immagine account) via AccountsService.
     set_avatar
