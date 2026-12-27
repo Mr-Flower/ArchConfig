@@ -102,6 +102,20 @@ ForegroundNormal=223,223,223
 ForegroundPositive=76,175,80
 ForegroundVisited=173,101,175
 
+[Colors:Window][Inactive]
+BackgroundAlternate=24,24,24
+BackgroundNormal=30,30,30
+DecorationFocus=146,110,228
+DecorationHover=146,110,228
+ForegroundActive=146,110,228
+ForegroundInactive=105,105,105
+ForegroundLink=209,199,242
+ForegroundNegative=244,67,54
+ForegroundNeutral=255,152,0
+ForegroundNormal=223,223,223
+ForegroundPositive=76,175,80
+ForegroundVisited=173,101,175
+
 [General]
 ColorScheme=MateriaDark
 Name=Materia Dark Flower

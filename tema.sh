@@ -56,7 +56,7 @@ sleep 3   # Klassy reagisce al cambio di tema scrivendo le sue impostazioni
 # Dopo, non prima: il tema globale sovrascrive cursore, splash e pulsanti.
 cp -a "$CFG/klassy/klassyrc" "$HOME/.config/klassy/klassyrc"
 cp -a "$CFG/ksplashrc" "$HOME/.config/ksplashrc"
-for key in ButtonsOnLeft ButtonsOnRight; do
+for key in ButtonsOnLeft ButtonsOnRight BorderSize BorderSizeAuto; do
     # Anche se vuoto: vuol dire "nessun pulsante da questo lato".
     kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key "$key" "$(ini "$CFG/kwinrc" org.kde.kdecoration2 "$key")"
 done

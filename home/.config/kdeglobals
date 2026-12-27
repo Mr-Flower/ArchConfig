@@ -104,11 +104,25 @@ ForegroundNormal=223,223,223
 ForegroundPositive=76,175,80
 ForegroundVisited=173,101,175
 
+[Colors:Window][Inactive]
+BackgroundAlternate=24,24,24
+BackgroundNormal=30,30,30
+DecorationFocus=146,110,228
+DecorationHover=146,110,228
+ForegroundActive=146,110,228
+ForegroundInactive=105,105,105
+ForegroundLink=209,199,242
+ForegroundNegative=244,67,54
+ForegroundNeutral=255,152,0
+ForegroundNormal=223,223,223
+ForegroundPositive=76,175,80
+ForegroundVisited=173,101,175
+
 [General]
 AccentColor=146,110,228
 BrowserApplication=brave-browser.desktop
 ColorScheme=MateriaDarkFlower
-ColorSchemeHash=431acbc9e57a431b3b9dfa2dd1dfd80cf6e64784
+ColorSchemeHash=e0db0160ccbf59e335a7c2450310613c8596d0f8
 LastUsedCustomAccentColor=146,110,228
 UseSystemBell=true
 XftAntialias=true
@@ -121,7 +135,7 @@ smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 
 [Icons]
-Theme=klassy-dark
+Theme=Papirus-Dark
 
 [KDE]
 AnimationDurationFactor=0.25

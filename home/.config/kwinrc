@@ -168,7 +168,7 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [org.kde.kdecoration2]
-BorderSize=Normal
+BorderSize=None
 BorderSizeAuto=false
-ButtonsOnLeft=
-ButtonsOnRight=IAX
+ButtonsOnLeft=MSE
+ButtonsOnRight=HIAX
