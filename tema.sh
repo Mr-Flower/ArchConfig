@@ -23,6 +23,8 @@ command -v plasma-apply-lookandfeel >/dev/null || { err "KDE Plasma 6 non trovat
 LNF="$(ini "$CFG/kdeglobals" KDE LookAndFeelPackage)"
 ICONS="$(ini "$CFG/kdeglobals" Icons Theme)"
 SCHEME="$(ini "$CFG/kdeglobals" General ColorScheme)"
+PLASMA="$(ini "$CFG/plasmarc" Theme name)"
+ICONS_BASE="$(ini "$CFG/klassy/klassyrc" SystemIconGeneration KlassyDarkIconThemeInherits)"
 ACCENT="$(ini "$CFG/kdeglobals" General AccentColor)"
 CURSOR="$(ini "$CFG/kcminputrc" Mouse cursorTheme)"
 
@@ -32,7 +34,7 @@ info "Pacchetti"
 helper="$(command -v paru || command -v yay || true)"
 if [[ -n "$helper" ]]; then
     has_klassy || "$helper" -S --needed klassy-bin || true
-    [[ "$ICONS" != Papirus* ]] || "$helper" -S --needed papirus-icon-theme || true
+    [[ "$ICONS $ICONS_BASE" != *Papirus* ]] || "$helper" -S --needed papirus-icon-theme || true
 fi
 has_klassy || {
     err "Klassy non è installato. Istruzioni per la tua distro: https://github.com/paulmcauley/klassy#installation"
@@ -72,7 +74,14 @@ if [[ -n "$ACCENT" ]]; then
 fi
 ok "$LNF"
 
-# Icone: solo se nel repo sono diverse da quelle predefinite di Klassy.
+# Stile di Plasma (pannello): solo se nel repo è diverso da quello di Klassy.
+if [[ -n "$PLASMA" ]]; then
+    plasma-apply-desktoptheme "$PLASMA" || warn "stile di Plasma non applicato: $PLASMA"
+fi
+
+# Rigenera i simboli Klassy sulle icone di base scelte in klassyrc (es. Papirus).
+klassy-settings --generate-system-icons || warn "icone Klassy non rigenerate"
+# Tema icone: solo se nel repo è diverso da quello predefinito di Klassy.
 if [[ -n "$ICONS" ]]; then
     for changer in /usr/lib/plasma-changeicons /usr/libexec/plasma-changeicons; do
         [[ -x "$changer" ]] && { "$changer" "$ICONS" || warn "icone non applicate: $ICONS è installato?"; }

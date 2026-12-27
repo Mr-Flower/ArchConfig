@@ -121,7 +121,7 @@ smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 
 [Icons]
-Theme=Papirus-Dark
+Theme=klassy-dark
 
 [KDE]
 AnimationDurationFactor=0.25

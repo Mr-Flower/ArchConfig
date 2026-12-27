@@ -568,7 +568,8 @@ Aggiungere `ktailctl`.
 |---|---|
 | Tema globale, stile applicazioni, decorazioni | Klassy (scuro, pannello in basso) |
 | Colori | `MateriaDarkFlower` |
-| Icone | Papirus Dark |
+| Stile di Plasma (pannello) | Breeze: segue lo schema colori, Klassy Dark no |
+| Icone | Klassy Dark basate su Papirus Dark |
 | Cursori | WhiteSur |
 | GTK (anche Flatpak) | Breeze |
 
